@@ -2,8 +2,13 @@ name: Kernel Build X00TD 4.19 skywalker KSUUUUUUUUU
 on:
   workflow_dispatch:
     inputs:
+      repo:
+        required: false
+        default: 'arazy79/kernel_4.19'
+      branch:
+        required: true
+        default: 'xxxxxx'
       defconfig:
-        description: 'Defconfig path (relatif dari arch/arm64/configs/)'
         required: true
         default: 'X00TD_defconfig'
       toolchain:
