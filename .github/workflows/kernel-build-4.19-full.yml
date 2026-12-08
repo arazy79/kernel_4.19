@@ -7,7 +7,7 @@ on:
         default: 'arazy79/kernel_4.19'
       branch:
         required: true
-        default: 'xxxxxx'
+        default: 'sky-up-325'
       defconfig:
         required: true
         default: 'X00TD_defconfig'
