@@ -590,21 +590,19 @@ jobs:
           set -e
           python3 <<'PY'
           import sys
+
           path = 'security/selinux/hooks.c'
           with open(path, 'r') as f:
               c = f.read()
 
-          old = 'static int inode_doinit_with_dentry(struct inode *inode, struct dentry *opt_dentry)'
-          new = 'int inode_doinit_with_dentry(struct inode *inode, struct dentry *opt_dentry)'
-
-          if old in c:
-              c = c.replace(old, new, 1)
-              print('OK: static dihapus')
-          elif new in c:
-              print('SKIP: sudah global')
+          # hapus static di SEMUA occurrence (forward declaration + definisi)
+          c_new = c.replace('static int inode_doinit_with_dentry', 'int inode_doinit_with_dentry')
+          if c_new == c:
+              print('SKIP: tidak ada static inode_doinit_with_dentry')
           else:
-              print('::error::anchor gak ketemu', file=sys.stderr)
-              sys.exit(1)
+              print('OK: static dihapus dari semua occurrence')
+
+          c = c_new
 
           if 'EXPORT_SYMBOL_GPL(inode_doinit_with_dentry)' not in c:
               c += '\nEXPORT_SYMBOL_GPL(inode_doinit_with_dentry);\n'
@@ -612,6 +610,13 @@ jobs:
 
           with open(path, 'w') as f:
               f.write(c)
+
+          # verifikasi: pastikan gak ada lagi 'static int inode_doinit_with_dentry'
+          with open(path) as f:
+              if 'static int inode_doinit_with_dentry' in f.read():
+                  print('::error::masih ada static', file=sys.stderr)
+                  sys.exit(1)
+          print('OK: verifikasi lolos')
           PY
 
       - name: Build kernel
