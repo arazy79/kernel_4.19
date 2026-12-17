@@ -64,8 +64,8 @@ jobs:
         if: ${{ github.event.inputs.enable_ksu == 'true' }}
         uses: actions/checkout@v4
         with:
-          repository: https://github.com/arayz79/NonGKI_Kernel_Build_2nd/
-          ref: mainline
+          repository: 'arayz79/NonGKI_Kernel_Build_2nd'
+          ref: 'mainline'
           path: _ci
           sparse-checkout: |
             .github/susfs_x00td_419.patch
