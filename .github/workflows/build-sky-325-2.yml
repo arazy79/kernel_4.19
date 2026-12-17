@@ -92,8 +92,7 @@ jobs:
         working-directory: kernel
         run: |
           set -e
-          BUILDER_SHA=dcd789634247c77d8549a42aef232c680a905585
-          RAW="https://raw.githubusercontent.com/arazy79/NonGKI_Kernel_Build_2nd/$BUILDER_REF/Patches"
+          RAW="https://raw.githubusercontent.com/arazy79/NonGKI_Kernel_Build_2nd/mainline/Patches"
           curl -fLSs -o /tmp/hooks.sh "$RAW/susfs_inline_hook_patches.sh"
           bash /tmp/hooks.sh ./ | tee /tmp/hook.log
           for f in fs/exec.c fs/open.c fs/read_write.c fs/stat.c drivers/input/input.c kernel/reboot.c kernel/sys.c; do
