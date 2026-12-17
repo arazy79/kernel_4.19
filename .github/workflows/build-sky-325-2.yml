@@ -64,7 +64,7 @@ jobs:
         if: ${{ github.event.inputs.enable_ksu == 'true' }}
         uses: actions/checkout@v4
         with:
-          repository: arayz79/NonGKI_Kernel_Build_2nd
+          repository: https://github.com/arayz79/NonGKI_Kernel_Build_2nd/
           ref: mainline
           path: _ci
           sparse-checkout: |
