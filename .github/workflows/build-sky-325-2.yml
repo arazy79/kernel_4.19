@@ -582,6 +582,37 @@ jobs:
           else
             echo "OK: KALLSYMS_ALL berhasil dimatikan!"
           fi
+          
+      - name: Export inode_doinit_with_dentry for BakaSU selinux_hide
+        if: ${{ github.event.inputs.enable_ksu == 'true' }}
+        working-directory: kernel
+        run: |
+          set -e
+          python3 <<'PY'
+          import sys
+          path = 'security/selinux/hooks.c'
+          with open(path, 'r') as f:
+              c = f.read()
+
+          old = 'static int inode_doinit_with_dentry(struct inode *inode, struct dentry *opt_dentry)'
+          new = 'int inode_doinit_with_dentry(struct inode *inode, struct dentry *opt_dentry)'
+
+          if old in c:
+              c = c.replace(old, new, 1)
+              print('OK: static dihapus')
+          elif new in c:
+              print('SKIP: sudah global')
+          else:
+              print('::error::anchor gak ketemu', file=sys.stderr)
+              sys.exit(1)
+
+          if 'EXPORT_SYMBOL_GPL(inode_doinit_with_dentry)' not in c:
+              c += '\nEXPORT_SYMBOL_GPL(inode_doinit_with_dentry);\n'
+              print('OK: EXPORT_SYMBOL_GPL ditambah')
+
+          with open(path, 'w') as f:
+              f.write(c)
+          PY
 
       - name: Build kernel
         working-directory: kernel
