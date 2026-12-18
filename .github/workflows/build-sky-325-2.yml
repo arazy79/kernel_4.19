@@ -627,8 +627,8 @@ jobs:
           # 🔥 TAMBAHAN BARU: FORCE USER, HOST, DAN TANGGAL
           # =========================================================================
           # Ganti nilai di bawah ini sesuai selera (misal: deepseek@ai)
-          KBUILD_BUILD_USER: "android16"
-          KBUILD_BUILD_HOST: "@google.ai"
+          KBUILD_BUILD_USER: "zenfone"
+          KBUILD_BUILD_HOST: "google.co.id"
           
           # Ganti tanggal. Formatnya harus valid untuk perintah `date -d`.
           # Kalau mau pakai tanggal sekarang, hapus saja dua baris di bawah ini (kasih tanda #)
